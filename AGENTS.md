@@ -118,7 +118,7 @@ uv run mypy [path]
 - 新增文档前必须先判断归属层级，并只维护对应事实来源，禁止为了说明而复制事实。
 - 修改 public API、配置、schema、CLI、输出或架构边界时，只更新对应事实来源，不复制到多份文档。
 - `src/**` 中的 prompt Markdown 是运行资源，不属于治理文档。
-- 使用 `uv run python scripts/ci.py docs-check` 和 `uv run python scripts/ci.py version-check` 验证。
+- 当前仓库配置与规范检查请使用 `uv run python scripts/generate_env_example.py --check` 和 `uv run pre-commit run --all-files`（若后续引入 `scripts/ci.py`，再补充 `docs-check` / `version-check`）。
 
 ### 8.3 文档状态标注
 

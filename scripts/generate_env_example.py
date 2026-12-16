@@ -140,8 +140,7 @@ def write_env_example(settings_file: Path, output_file: Path) -> bool:
 def parse_args(argv: list[str]) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description=(
-            "根据 src/python_project_boilerplate/config/settings.py 生成 .env.example，"
-            "不会读取本地 .env。"
+            "根据 src/config/settings.py 生成 .env.example，不会读取本地 .env。"
         )
     )
     parser.add_argument("--settings-file", type=Path, default=DEFAULT_SETTINGS_FILE)
@@ -160,7 +159,10 @@ def main(argv: list[str] | None = None) -> int:
         )
         if current == content:
             return 0
-        print(f"{args.output} is out of date. Run `make env-example`.", file=sys.stderr)
+        print(
+            f"{args.output} is out of date. Run `uv run python scripts/generate_env_example.py`.",
+            file=sys.stderr,
+        )
         return 1
 
     changed = write_env_example(args.settings_file, args.output)
